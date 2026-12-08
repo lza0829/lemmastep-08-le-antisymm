@@ -1,0 +1,14 @@
+name: lemmastep
+services:
+  backend:
+    build: ./backend
+    ports: ["13010:13010"]
+    volumes:
+      - ./proofs:/proofs:ro
+    environment:
+      证明目录: /proofs
+      收口耗时上限毫秒: "8000"
+  frontend:
+    build: ./frontend
+    ports: ["8010:80"]
+    depends_on: [backend]
