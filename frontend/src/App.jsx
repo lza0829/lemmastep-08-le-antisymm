@@ -32,6 +32,7 @@ export default function App() {
   const [drillRows, setDrillRows] = useState([])
   const [compare, setCompare] = useState([])
   const [exportText, setExportText] = useState('')
+  const [fateRows, setFateRows] = useState([])
 
   const refreshStatus = useCallback(async () => {
     setStatus(await api('/api/status'))
@@ -57,6 +58,7 @@ export default function App() {
           setLimits(r.门槛)
           setScanHits(r.扫描?.扫描命中 || [])
           setCompare(r.扫描?.条目 || [])
+          setFateRows(r.对读两行 || [])
           await refreshStatus()
         }
         if (name === '演练步') {
@@ -84,6 +86,7 @@ export default function App() {
       setLimits(r.门槛)
       setScanHits(r.扫描?.扫描命中 || [])
       setCompare(r.扫描?.条目 || [])
+      setFateRows(r.对读两行 || [])
       setFlash(`扫描完成 · 耗时 ${r.扫描?.耗时毫秒 ?? '-'} ms`)
       await refreshStatus()
     } catch (e) {
@@ -442,6 +445,21 @@ export default function App() {
                 导出收口摘要
               </button>
             </div>
+            {fateRows.length > 0 && (
+              <div className="fate-panel">
+                <h3>命运两行 · 接口导出与页面对读同轮同值</h3>
+                <div className="fate-lines">
+                  {fateRows.map((f) => (
+                    <div className="fate-line" key={f.锚}>
+                      <span className="fate-axis">{f.轴}</span>
+                      <Badge ok={f.实得 === '已收口'} text={f.实得} />
+                      <code className="fate-literal">{f.行}</code>
+                      <span className="fate-title">{f.标题}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <table>
               <thead>
                 <tr>

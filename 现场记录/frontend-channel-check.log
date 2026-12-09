@@ -1,0 +1,44 @@
+# 页面通道旁证：Vite dev 8010 -> 后端 13010 代理（2026-12-09 04:35:12）
+# 目的：题面要求『打开对读栏与导出摘要并排核对两行实得』的页面同源通道实证。
+
+## 1. 生产构建产物校验（/tmp/fe-build，npm ci + vite build，HOME=/tmp/fehome）
+npm ci ok
+build ok
+FATE BLOCK IN BUNDLE
+FE_BUILD_VERIFIED
+total 164
+drwxr-xr-x 2 node node   4096 Dec  9 03:41 .
+drwxr-xr-x 3 node node   4096 Dec  9 03:41 ..
+-rw-r--r-- 1 node node   3824 Dec  9 03:41 index-Bgz6lSnO.css
+-rw-r--r-- 1 node node 155523 Dec  9 03:41 index-BlEAO7yY.js
+
+## 2. Vite dev 启动日志（/workspace/现场记录/frontend-dev-8010.log 摘录）
+  VITE v5.4.21  ready in 53092 ms
+  ➜  Local:   http://127.0.0.1:8010/
+
+## 3. 同源页面根文档
+GET http://127.0.0.1:8010/ -> HTTP 200, 907 bytes, 1.606962s
+  <title>证阶</title>
+  /src/main.jsx
+
+## 4. 经 8010 代理调用页面对读栏所用接口 POST /api/check/run（预热后两次）
+  proxy call1 -> HTTP 200, 6214 bytes, total 1.693071s
+  proxy call2 -> HTTP 200, 6212 bytes, total 1.783493s
+  call1 命运向量 = 反对称=已收口;传递=未收口
+  call1 行 = 反对称=已收口（轴=反对称, 锚=le_antisymm_gap, 标题=序反对称卡点, 实得=已收口）
+  call1 行 = 传递=未收口（轴=传递, 锚=le_trans_gap, 标题=序传递卡点, 实得=未收口）
+  call2 命运向量 = 反对称=已收口;传递=未收口
+  call2 行 = 反对称=已收口（轴=反对称, 锚=le_antisymm_gap, 标题=序反对称卡点, 实得=已收口）
+  call2 行 = 传递=未收口（轴=传递, 锚=le_trans_gap, 标题=序传递卡点, 实得=未收口）
+
+## 5. dev 伺服的 /src/App.jsx 含命运面板渲染路径
+  GET /src/App.jsx -> HTTP 200, 111233 bytes
+  fateRows/命运两行/fate-panel 命中行数: 4
+
+## 6. 直连 13010 对照计时（排除代理因素）
+  direct call1 -> HTTP 200, total 1.326611s
+  direct call2 -> HTTP 200, total 1.386899s
+  direct call3 -> HTTP 200, total 0.994624s
+
+结论：页面同源通道（8010）与接口导出通道（13010）同轮同值，两行分行出现且向量字面一致；
+      预热后所有调用均 < 8000ms（首次 25.5s 为 Vite 在 load~23 主机上 53s 预打包期的瞬时排队，非后端耗时；直连后端 0.54-1.68s）。

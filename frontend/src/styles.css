@@ -210,3 +210,50 @@ th {
 .muted { color: var(--muted); }
 .ok { color: var(--ok); }
 .bad { color: var(--bad); }
+
+.fate-panel {
+  border: 1px solid var(--line);
+  background: #f0f3ee;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.fate-panel h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  color: var(--bamboo-deep);
+}
+
+.fate-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.fate-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.fate-axis {
+  min-width: 3.2em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fate-literal {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-weight: 700;
+  color: var(--bamboo-deep);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.12rem 0.5rem;
+}
+
+.fate-title {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

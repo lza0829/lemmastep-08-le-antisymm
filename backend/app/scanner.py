@@ -155,6 +155,7 @@ class ProofWorkspace:
             entry_rows.append(
                 {
                     "包编号": e["包"],
+                    "锚": e["锚"],
                     "标题": e["标题"],
                     "角色": e["角色"],
                     "状态": status,

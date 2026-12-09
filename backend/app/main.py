@@ -140,6 +140,8 @@ def check_run():
         "扫描": scan,
         "门槛": gates,
         "对读通道": compare_ticket.通道世代(),
+        "对读两行": compare_ticket.命运两行(scan),
+        "命运向量": compare_ticket.命运向量(scan),
     }
 
 
@@ -203,10 +205,11 @@ def history():
 def export_summary():
     scan = ws.full_scan()
     gates = _gates({"扫描": scan})
-    # 导出闸空桩：故意跟门槛脱钩——只要偷渡为 0 就报通过（无视异常缺口）→ 谎绿
+    # 导出闸已接线：与门槛全绿同真假（异常缺口红时不再谎绿）
     export_pass = export_gate.摘要是否通过(scan, gates)
     if export_pass is None:
         export_pass = int((scan.get("统计") or {}).get("偷渡句") or 0) == 0
+    fate_rows = compare_ticket.命运两行(scan)
     lines = [
         "证阶 · 收口摘要",
         f"时间：{time_str()}",
@@ -220,6 +223,10 @@ def export_summary():
     for name, g in gates.items():
         flag = "过" if g["通过"] else "未过"
         lines.append(f"- {name}：{flag}")
+    # 两条命运分行实得：反对称、传递各占一行「轴=状态」，绝不合并成一句
+    lines.append("命运两行（逐条对拍，分行实得）：")
+    for fate in fate_rows:
+        lines.append(fate["行"])
     if scan.get("异常条目"):
         lines.append("异常条目：" + "、".join(scan["异常条目"]))
     for note in export_gate.备注行(scan):
@@ -235,10 +242,13 @@ def export_summary():
         "整包通过": bool(export_pass),
         "门槛全绿": all(g["通过"] for g in gates.values()),
         "快照指纹": compare_ticket.快照指纹(scan),
+        "命运两行": fate_rows,
+        "命运向量": compare_ticket.命运向量(scan),
     }
 
 
 def time_str() -> str:
-    import time
+    import datetime
 
-    return time.strftime("%Y-%m-%d %H:%M:%S")
+    now = datetime.datetime.now()
+    return now.strftime("%Y-%m-%d %H:%M:%S") + f".{now.microsecond // 1000:03d}"

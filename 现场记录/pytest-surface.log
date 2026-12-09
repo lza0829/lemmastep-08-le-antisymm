@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ls-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/test_surface_forced.py::test_authority_unset PASSED                [ 25%]
+tests/test_surface_forced.py::test_export_wired PASSED                   [ 50%]
+tests/test_surface_forced.py::test_compare_channels_unified PASSED       [ 75%]
+tests/test_surface_forced.py::test_concurrent_bypass PASSED              [100%]
+
+============================== 4 passed in 26.49s ==============================

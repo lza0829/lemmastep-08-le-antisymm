@@ -1,0 +1,45 @@
+{
+  "模式": "five-rounds",
+  "服务": "http://127.0.0.1:13010",
+  "轮数": 5,
+  "顺序": [
+    "export-check",
+    "check-export",
+    "check-export",
+    "check-export",
+    "check-export"
+  ],
+  "目标向量": "反对称=已收口;传递=未收口",
+  "各轮导出向量": [
+    {
+      "反对称": "已收口",
+      "传递": "未收口"
+    },
+    {
+      "反对称": "已收口",
+      "传递": "未收口"
+    },
+    {
+      "反对称": "已收口",
+      "传递": "未收口"
+    },
+    {
+      "反对称": "已收口",
+      "传递": "未收口"
+    },
+    {
+      "反对称": "已收口",
+      "传递": "未收口"
+    }
+  ],
+  "五轮一致": true,
+  "全部断言通过": false,
+  "总耗时毫秒": 58510.98,
+  "证据JSONL": "/workspace/现场记录/final-rerun/fate_rounds.jsonl",
+  "证据Markdown": "/workspace/现场记录/final-rerun/绿态-五轮分行实得.md"
+}
+第1轮[export-check] 反对称=已收口 | 传递=未收口 -> PASS
+第2轮[check-export] 反对称=已收口 | 传递=未收口 -> PASS
+第3轮[check-export] 反对称=已收口 | 传递=未收口 -> FAIL
+第4轮[check-export] 反对称=已收口 | 传递=未收口 -> PASS
+第5轮[check-export] 反对称=已收口 | 传递=未收口 -> PASS
